@@ -3,36 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WonderSteps: interactive stories for kids about good choices</title>
-<meta name="description" content="WonderSteps is a free story game for children. Your child decides what happens next and learns kindness, sharing, honesty and safety. No ads, works offline.">
+<title>WonderSteps: story game that teaches children good habits</title>
+<meta name="description" content="WonderSteps is a free Android game. Children play short stories, choose what to do, and learn kindness, sharing, honesty and safety. No ads. Works offline.">
 <link rel="canonical" href="https://gamearcxdev.github.io/wondersteps/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WonderSteps: interactive stories for kids about good choices">
-<meta property="og:description" content="WonderSteps is a free story game for children. Your child decides what happens next and learns kindness, sharing, honesty and safety. No ads, works offline.">
+<meta property="og:title" content="WonderSteps: story game that teaches children good habits">
+<meta property="og:description" content="WonderSteps is a free Android game. Children play short stories, choose what to do, and learn kindness, sharing, honesty and safety. No ads. Works offline.">
 <meta property="og:url" content="https://gamearcxdev.github.io/wondersteps/">
 <meta property="og:image" content="https://gamearcxdev.github.io/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preload" href="../assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"WonderSteps","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"NetBuz"},"image":"https://gamearcxdev.github.io/assets/share.jpg","installUrl":"https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"}</script>
+<link rel="stylesheet" href="../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"WonderSteps","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"GameArcx"},"image":"https://gamearcxdev.github.io/assets/share.jpg","installUrl":"https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"}</script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to the story</a>
 <div class="bar"><div class="wrap">
 <a class="brand" href="#top"><img src="../assets/icon.png" width="42" height="42" alt="">WonderSteps</a>
-<nav aria-label="Page"><a href="#story">Try a story</a><a href="#screens">See the game</a><a href="#parents">For parents</a><a href="#questions">Questions</a></nav>
+<nav aria-label="Page"><a href="#story">Play a story</a><a href="#screens">Pictures</a><a href="#parents">For parents</a><a href="#questions">Questions</a></nav>
+<button type="button" class="motion"></button>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings">Install</a>
 </div></div>
 <main id="top">
 
-<section class="hero">
+<section class="hero" data-scene="breeze">
 <img class="cloud one" src="../assets/scenes/cloud_1.svg" alt=""><img class="cloud two" src="../assets/scenes/cloud_2.svg" alt="">
 <div class="copy">
 <h1 class="wordmark">Wonder<b>Steps</b></h1>
-<p class="say">The story game where your child decides what happens next</p>
-<div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a><a class="btn plain" href="#story">Try a story here</a></div>
+<p class="say">A story game that teaches children kindness, sharing and good habits</p>
+<div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a><a class="btn" href="#story">Play a story here</a></div>
 </div>
 <div class="cast">
 <button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="../assets/chars/friend_b-rest.svg" width="300" height="380" alt=""></button>
@@ -42,84 +43,85 @@
 <button type="button" class=adult data-id="father" data-line="Hi! I’m Dad." aria-label="Say hello to Dad"><img src="../assets/chars/father-rest.svg" width="300" height="500" alt=""></button>
 <button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="../assets/chars/friend_a-rest.svg" width="300" height="380" alt=""></button>
 </div>
+<div class="edge" style="--c:#eafaff"></div>
 </section>
 
-<section id="story"><div class="wrap">
-<h2>Try a real story from the game</h2>
-<p class="lead">Pick an answer and see what happens. Try the unkind one too: that’s where the learning is.</p>
-<div class="game"><div class="tabs" role="group" aria-label="Choose a story"></div><div class="stage" aria-hidden="true"></div><div class="panel"><noscript><p>Please turn on JavaScript to play the sample story.</p></noscript></div></div>
-</div></section>
+<section class="morning" id="story">
+<div class="wrap mid">
+<h2>Play a story from the game</h2>
+<p class="lead">Read the question and choose an answer. You will see what happens next.</p>
+<div class="game"><div class="tabs" role="group" aria-label="Choose a story"></div><div class="stage" aria-hidden="true"></div><div class="panel"><noscript><p>Please turn on JavaScript to play this story.</p></noscript></div></div>
+</div>
+<div class="waves" aria-hidden="true"><i data-c="#8fe3ee"></i><div class="boat"><img src="../assets/chars/friend_a-cheer.svg" alt=""><img src="../assets/chars/friend_b-wave.svg" alt=""><svg viewBox="0 -90 280 280"><path d="M140 -82v208" stroke="#a86b3c" stroke-width="8" stroke-linecap="round"/><path d="M146 -78q100 46 0 96z" fill="#ff7f9f"/><path d="M8 118h264q-14 62-62 66H70Q22 180 8 118z" fill="#ff9d4d"/><path d="M8 118h264l-5 18H13z" fill="#fff"/></svg></div><i data-c="#55cfe0"></i><i data-c="#27b4d3"></i></div>
+</section>
 
-<section class="screens" id="screens">
-<div class="wrap"><h2>See inside the game</h2><p class="lead">39 short stories at home, at school and in the park, with friendly voices reading along.</p></div>
+<section class="sea" id="screens" data-scene="sea">
+<div class="wrap mid"><h2>Pictures from the game</h2><p class="lead">The game has 39 short stories. A friendly voice reads each story aloud.</p></div>
 <div class="carousel">
 <div class="track" tabindex="0" role="region" aria-label="Game screenshots">
-<figure><img src="../assets/screens/home.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>The home screen: pick a story and press Play</figcaption></figure>
-<figure><img src="../assets/screens/choose.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>Every story stops and asks what your child would do</figcaption></figure>
-<figure><img src="../assets/screens/share.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Some stories let your child do the sharing</figcaption></figure>
-<figure><img src="../assets/screens/well-done.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Kind choices get a warm “well done”</figcaption></figure>
-<figure><img src="../assets/screens/lesson.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>A short lesson closes each story</figcaption></figure>
-<figure><img src="../assets/screens/journey.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>A map shows the next little step</figcaption></figure>
-<figure><img src="../assets/screens/badges.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Friendly badges to collect</figcaption></figure>
-<figure><img src="../assets/screens/together.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Stories about home, school and friends</figcaption></figure>
+<figure><img src="../assets/screens/home.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>Home screen</figcaption></figure>
+<figure><img src="../assets/screens/choose.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>The game asks your child what to do</figcaption></figure>
+<figure><img src="../assets/screens/share.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Your child shares the cookies fairly</figcaption></figure>
+<figure><img src="../assets/screens/well-done.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>A happy ending after a good choice</figcaption></figure>
+<figure><img src="../assets/screens/lesson.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Each story ends with one short lesson</figcaption></figure>
+<figure><img src="../assets/screens/journey.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>The map shows the next story</figcaption></figure>
+<figure><img src="../assets/screens/badges.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Your child earns badges</figcaption></figure>
+<figure><img src="../assets/screens/together.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Friends play together</figcaption></figure>
 </div>
 <div class="ctrl"><button type="button" class="arrow" aria-label="Previous picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button type="button" class="arrow" aria-label="Next picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 </section>
 
-<section><div class="wrap values">
-<div><h2>What your child will practise</h2>
-<p class="lead">Tap a badge to see one of its stories, and a question to talk about afterwards.</p>
-<div class="about" aria-live="polite"><h3>Sam Falls Down</h3><p>Sam trips while playing. Your child can help, laugh or walk away, and sees how Sam feels each time.</p><q>What would you do if your friend fell down while playing?</q></div></div>
+<section class="sunset"><div class="wrap values">
+<div><h2>What your child will learn</h2>
+<p class="lead">Tap a badge to read about one of its stories.</p>
+<div class="about" aria-live="polite"><h3>Sam Falls Down</h3><p>Sam falls while playing. Your child chooses to help him, laugh at him or walk away.</p><q>What would you do if your friend fell down while playing?</q></div></div>
 <div class="shelf">
-<button type="button" aria-pressed="true" data-story="Sam Falls Down" data-text="Sam trips while playing. Your child can help, laugh or walk away, and sees how Sam feels each time." data-ask="What would you do if your friend fell down while playing?"><img src="../assets/badges/kindness.svg" width="116" height="116" alt="">Kindness</button>
-<button type="button" aria-pressed="false" data-story="The Last Cookie" data-text="One cookie is left and two children want it." data-ask="When is it easy to share, and when is it hard?"><img src="../assets/badges/sharing.svg" width="116" height="116" alt="">Sharing</button>
-<button type="button" aria-pressed="false" data-story="The Broken Cup" data-text="A cup falls off the table and breaks. Can you tell Mom what happened?" data-ask="Is it sometimes hard to tell the truth? How do you feel after telling it?"><img src="../assets/badges/honesty.svg" width="116" height="116" alt="">Honesty</button>
-<button type="button" aria-pressed="false" data-story="Angry with Zoe" data-text="Zoe picked up your ball without asking. Can you calm down and talk to her?" data-ask="What helps your body calm down when you feel angry?"><img src="../assets/badges/feelings.svg" width="116" height="116" alt="">Feelings</button>
-<button type="button" aria-pressed="false" data-story="The Wobbly Tower" data-text="You worked hard on a tower, and it fell down. What could you do now?" data-ask="What is something you learned to do after trying again and again?"><img src="../assets/badges/courage.svg" width="116" height="116" alt="">Courage</button>
-<button type="button" aria-pressed="false" data-story="Knock, Knock!" data-text="Someone knocks at the door, and no grown-up is in the room." data-ask="What do we do in our home when someone knocks? Who opens the door?"><img src="../assets/badges/safety.svg" width="116" height="116" alt="">Safety</button>
+<button type="button" aria-pressed="true" data-story="Sam Falls Down" data-text="Sam falls while playing. Your child chooses to help him, laugh at him or walk away." data-ask="What would you do if your friend fell down while playing?"><img src="../assets/badges/kindness.svg" width="116" height="116" alt="">Kindness</button>
+<button type="button" aria-pressed="false" data-story="The Last Cookie" data-text="There is one cookie left, and a brother and sister both want it." data-ask="When is it easy to share, and when is it hard?"><img src="../assets/badges/sharing.svg" width="116" height="116" alt="">Sharing</button>
+<button type="button" aria-pressed="false" data-story="The Broken Cup" data-text="A cup breaks by accident. Your child decides whether to tell Mom the truth." data-ask="Is it sometimes hard to tell the truth? How do you feel after telling it?"><img src="../assets/badges/honesty.svg" width="116" height="116" alt="">Honesty</button>
+<button type="button" aria-pressed="false" data-story="Angry with Zoe" data-text="Zoe takes a ball without asking. Your child learns how to calm down and talk." data-ask="What helps your body calm down when you feel angry?"><img src="../assets/badges/feelings.svg" width="116" height="116" alt="">Feelings</button>
+<button type="button" aria-pressed="false" data-story="The Wobbly Tower" data-text="A block tower falls down. Your child decides whether to try again." data-ask="What is something you learned to do after trying again and again?"><img src="../assets/badges/courage.svg" width="116" height="116" alt="">Courage</button>
+<button type="button" aria-pressed="false" data-story="Knock, Knock!" data-text="Someone knocks at the door. Your child learns to call a grown-up first." data-ask="What do we do in our home when someone knocks? Who opens the door?"><img src="../assets/badges/safety.svg" width="116" height="116" alt="">Safety</button>
 </div>
 </div></section>
 
-<section class="grown" id="parents"><div class="wrap">
-<img class="shot" src="../assets/screens/grownups.webp" width="1200" height="566" loading="lazy" alt="The grown-ups’ area, listing the stories a child has explored">
-<div><h2>Calm for them, clear for you</h2>
+<section class="dusk" id="parents"><div class="wrap grown">
+<img class="shot" src="../assets/screens/grownups.webp" width="1200" height="566" loading="lazy" alt="The parents’ page in the game. It lists the stories a child has finished.">
+<div><h2>Safe for your child</h2>
 <ul class="facts">
-<li>No ads, and nothing to buy</li>
-<li>No account and no sign-in</li>
-<li>No personal data collected; progress stays on your phone</li>
-<li>Works offline, so it’s ready for car rides</li>
-<li>A grown-ups’ area shows which stories your child has explored</li>
+<li>There are no ads.</li>
+<li>There is nothing to buy.</li>
+<li>You do not need an account.</li>
+<li>The game does not collect personal data.</li>
+<li>It works without the internet.</li>
+<li>Parents can see which stories their child has played.</li>
 </ul>
 <p><a href="privacy/">Read the privacy policy</a></p></div>
 </div></section>
 
-<section id="trailer"><div class="wrap">
-<h2>Watch the trailer</h2>
-<button type="button" class="video" aria-label="Play the WonderSteps trailer (loads from YouTube)"><img src="../assets/screens/trailer.webp" width="1024" height="500" loading="lazy" alt=""><span><svg width="46" height="46" viewBox="0 0 24 24" fill="#e35c8c" stroke="#e35c8c" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></button>
-</div></section>
-
-<section class="faq" id="questions"><div class="wrap">
-<h2>Questions parents ask</h2>
-<details><summary>Is it free?</summary><p>Yes. It is free to install, all 39 stories are included, and there are no ads.</p></details>
-<details><summary>What age is it for?</summary><p>It is made for children aged 6 to 12. The stories are read aloud, so children who are still learning to read can follow them.</p></details>
-<details><summary>What happens when my child picks the unkind answer?</summary><p>The story shows what happens next, explains why it hurt someone or wasn’t safe, and lets your child try again.</p></details>
-<details><summary>Does it need the internet?</summary><p>Only to install it. After that, it works offline.</p></details>
-<details><summary>Which language is it in?</summary><p>The stories and voices are in English.</p></details>
-<details><summary>Is there an iPhone version?</summary><p>No. WonderSteps is only on Android for now.</p></details>
-</div></section>
-
-<section class="end">
-<div class="card"><h2>Ready for the first story?</h2><p>Free on Google Play for Android phones and tablets.</p><div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a></div></div>
+<section class="night" data-scene="night">
+<div class="wrap mid" id="trailer"><h2>Watch the trailer</h2><p class="lead">See the game in 30 seconds.</p>
+<button type="button" class="video" aria-label="Play the WonderSteps trailer (loads from YouTube)"><img src="../assets/screens/trailer.webp" width="1024" height="500" loading="lazy" alt=""><span><svg width="46" height="46" viewBox="0 0 24 24" fill="#3b2d6b" stroke="#3b2d6b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></button></div>
+<div class="wrap faq" id="questions"><h2>Questions from parents</h2>
+<details><summary>Is the game free?</summary><p>Yes. You can play all 39 stories for free, and there are no ads.</p></details>
+<details><summary>What age is it for?</summary><p>WonderSteps is made for children aged 6 to 12. A voice reads the stories aloud, so your child does not need to read well to play.</p></details>
+<details><summary>What happens if my child chooses a wrong answer?</summary><p>The game shows what happens and explains why it was not a good choice. Then your child can try again.</p></details>
+<details><summary>Does it need the internet?</summary><p>You need the internet to install it. After that, you can play without it.</p></details>
+<details><summary>What language is it in?</summary><p>The game is in English.</p></details>
+<details><summary>Can I play it on an iPhone?</summary><p>Not yet. WonderSteps is for Android phones and tablets.</p></details>
+</div>
+<div class="wrap mid"><h2>Get WonderSteps for free</h2><p class="lead">For Android phones and tablets.</p><div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a></div></div>
+<div class="hills"><svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q260 40 560 130T1100 110T1440 130V340H0z" fill="#3c4f9b"/><path d="M0 220Q320 110 700 200T1440 180V340H0z" fill="#2b5f86"/><path d="M0 285Q420 215 820 265T1440 250V340H0z" fill="#17405a"/></svg>
 <div class="cast">
 <button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="../assets/chars/friend_a-cheer.svg" width="300" height="380" alt=""></button>
 <button type="button" data-id="daughter" data-line="What would you do?" aria-label="Say hello to the girl"><img src="../assets/chars/daughter-cheer.svg" width="300" height="380" alt=""></button>
 <button type="button" data-id="son" data-line="Let’s share!" aria-label="Say hello to the boy"><img src="../assets/chars/son-cheer.svg" width="300" height="380" alt=""></button>
 <button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="../assets/chars/friend_b-cheer.svg" width="300" height="380" alt=""></button>
-</div>
+</div></div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 NetBuz</span><a href="../">More from NetBuz</a><a href="privacy/">Privacy policy</a><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div></footer>
-<script src="../site.js"></script>
+<footer><div class="wrap"><span>© 2026 GameArcx</span><a href="../">GameArcx home</a><a href="privacy/">Privacy policy</a><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div></footer>
+<script src="../site.js?v=3"></script>
 </body>
 </html>

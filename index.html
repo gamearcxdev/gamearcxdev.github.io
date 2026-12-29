@@ -3,39 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NetBuz: useful, friendly apps</title>
-<meta name="description" content="NetBuz makes small, useful apps and games. Meet WonderSteps, a free story game that helps children practise kind, safe choices.">
+<title>GameArcx: learning games for children</title>
+<meta name="description" content="GameArcx makes learning games for children. Our first game is WonderSteps, a free story game about kindness, sharing and good habits.">
 <link rel="canonical" href="https://gamearcxdev.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NetBuz: useful, friendly apps">
-<meta property="og:description" content="NetBuz makes small, useful apps and games. Meet WonderSteps, a free story game that helps children practise kind, safe choices.">
+<meta property="og:title" content="GameArcx: learning games for children">
+<meta property="og:description" content="GameArcx makes learning games for children. Our first game is WonderSteps, a free story game about kindness, sharing and good habits.">
 <meta property="og:url" content="https://gamearcxdev.github.io/">
 <meta property="og:image" content="https://gamearcxdev.github.io/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#wondersteps">Skip to WonderSteps</a>
 <div class="bar"><div class="wrap">
-<a class="brand" href="./">NetBuz</a>
-<nav aria-label="Page"><a href="#wondersteps">WonderSteps</a><a href="#screens">Screenshots</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="./">GameArcx</a>
+<nav aria-label="Page"><a href="#wondersteps">WonderSteps</a><a href="#screens">Pictures</a><a href="#contact">Contact</a></nav>
+<button type="button" class="motion"></button>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings">Install</a>
 </div></div>
 <main>
-<section class="studio"><div class="wrap">
-<h1>Small apps that do some good</h1>
-<p class="lead">NetBuz makes friendly apps that help people learn something or get something done. Our first one is a story game for children.</p>
-</div></section>
-
-<div class="wrap" id="wondersteps"><div class="feature">
-<img class="cloud one" src="assets/scenes/cloud_1.svg" alt=""><img class="cloud two" src="assets/scenes/cloud_2.svg" alt="">
+<section class="hero home">
+<div class="sunny"></div><img class="cloud one" src="assets/scenes/cloud_1.svg" alt=""><img class="cloud two" src="assets/scenes/cloud_2.svg" alt="">
 <div class="copy">
-<h2 class="wordmark">Wonder<b>Steps</b></h2>
-<p class="say">A friend falls down. One cookie is left. Someone knocks at the door. Your child decides what happens next.</p>
-<div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a><a class="btn plain" href="wondersteps/#story">Play a sample story</a></div>
+<h1 class="wordmark studio">Game<b>Arcx</b></h1>
+<p class="say">We make learning games for children</p>
+<div class="actions"><a class="btn" href="#wondersteps">See our first game</a></div>
+</div>
+<div class="waves" aria-hidden="true"><i data-c="#8fe3ee"></i><div class="boat"><img src="assets/chars/daughter-cheer.svg" alt=""><img src="assets/chars/son-wave.svg" alt=""><svg viewBox="0 -90 280 280"><path d="M140 -82v208" stroke="#a86b3c" stroke-width="8" stroke-linecap="round"/><path d="M146 -78q100 46 0 96z" fill="#ff7f9f"/><path d="M8 118h264q-14 62-62 66H70Q22 180 8 118z" fill="#ff9d4d"/><path d="M8 118h264l-5 18H13z" fill="#fff"/></svg></div><i data-c="#55cfe0"></i><i data-c="#27b4d3"></i></div>
+<div class="edge" style="--c:#9ed8ff"></div>
+</section>
+
+<section class="meadow" id="wondersteps" data-scene="breeze">
+<img class="cloud one" src="assets/scenes/cloud_1.svg" alt=""><img class="cloud two" src="assets/scenes/cloud_2.svg" alt="">
+<div class="box">
+<h2 class="wordmark" style="font-size:clamp(2.9rem,8vw,5rem)">Wonder<b>Steps</b></h2>
+<p>WonderSteps is a story game for children aged 6 to 12. In each story, your child chooses what to do and learns why it matters.</p>
+<div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a><a class="btn" href="wondersteps/">See the game</a></div>
 </div>
 <div class="cast">
 <button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="assets/chars/friend_b-rest.svg" width="300" height="380" alt=""></button>
@@ -45,34 +52,32 @@
 <button type="button" class=adult data-id="father" data-line="Hi! I’m Dad." aria-label="Say hello to Dad"><img src="assets/chars/father-rest.svg" width="300" height="500" alt=""></button>
 <button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="assets/chars/friend_a-rest.svg" width="300" height="380" alt=""></button>
 </div>
-</div></div>
+<div class="edge" style="--c:#cdb8ff"></div>
+</section>
 
-<section><div class="wrap two">
-<div><h2>Stories that ask, “What would you do?”</h2></div>
-<div><p class="lead">Children pick an answer, see how it turns out, and can always try again. There are 39 stories about kindness, sharing, honesty, feelings and staying safe.</p>
-<div class="actions"><a class="btn" href="wondersteps/">Explore WonderSteps</a></div></div>
-</div></section>
-
-<section class="screens" id="screens">
-<div class="wrap"><h2>A look inside</h2></div>
+<section class="night" data-scene="night" id="screens">
+<div class="wrap mid"><h2>Pictures from WonderSteps</h2><p class="lead">39 short stories, no ads, and it works without the internet.</p></div>
 <div class="carousel">
 <div class="track" tabindex="0" role="region" aria-label="Game screenshots">
-<figure><img src="assets/screens/choose.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>Every story stops and asks what your child would do</figcaption></figure>
-<figure><img src="assets/screens/share.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>Some stories let your child do the sharing</figcaption></figure>
-<figure><img src="assets/screens/journey.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>A map shows the next little step</figcaption></figure>
-<figure><img src="assets/screens/badges.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Friendly badges to collect</figcaption></figure>
-<figure><img src="assets/screens/lesson.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>A short lesson closes each story</figcaption></figure>
+<figure><img src="assets/screens/home.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>Home screen</figcaption></figure>
+<figure><img src="assets/screens/choose.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false"><figcaption>The game asks your child what to do</figcaption></figure>
+<figure><img src="assets/screens/share.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Your child shares the cookies fairly</figcaption></figure>
+<figure><img src="assets/screens/journey.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>The map shows the next story</figcaption></figure>
+<figure><img src="assets/screens/badges.webp" width="1280" height="720" alt="WonderSteps screenshot" draggable="false" loading=lazy><figcaption>Your child earns badges</figcaption></figure>
 </div>
 <div class="ctrl"><button type="button" class="arrow" aria-label="Previous picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button type="button" class="arrow" aria-label="Next picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
+<div class="wrap mid" id="contact"><h2>Contact us</h2><p class="lead">Do you have a question or an idea? Send us an email.</p><div class="actions"><a class="btn" href="mailto:gamearcx.dev@gmail.com">Send an email</a></div></div>
+<div class="hills"><svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q260 40 560 130T1100 110T1440 130V340H0z" fill="#3c4f9b"/><path d="M0 220Q320 110 700 200T1440 180V340H0z" fill="#2b5f86"/><path d="M0 285Q420 215 820 265T1440 250V340H0z" fill="#17405a"/></svg>
+<div class="cast">
+<button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="assets/chars/friend_a-cheer.svg" width="300" height="380" alt=""></button>
+<button type="button" data-id="daughter" data-line="What would you do?" aria-label="Say hello to the girl"><img src="assets/chars/daughter-cheer.svg" width="300" height="380" alt=""></button>
+<button type="button" data-id="son" data-line="Let’s share!" aria-label="Say hello to the boy"><img src="assets/chars/son-cheer.svg" width="300" height="380" alt=""></button>
+<button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="assets/chars/friend_b-cheer.svg" width="300" height="380" alt=""></button>
+</div></div>
 </section>
-
-<section id="contact"><div class="wrap two">
-<div><h2>Say hello</h2><p class="lead">Questions, ideas or a problem with the game? Write to us.</p><div class="actions"><a class="btn" href="mailto:gamearcx.dev@gmail.com">Email NetBuz</a></div></div>
-<div><h3>Made for families</h3><ul class="facts"><li>No ads</li><li>No accounts</li><li>No personal data collected</li><li>Works offline</li></ul></div>
-</div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 NetBuz</span><a href="wondersteps/">WonderSteps</a><a href="wondersteps/privacy/">Privacy policy</a><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div></footer>
-<script src="site.js"></script>
+<footer><div class="wrap"><span>© 2026 GameArcx</span><a href="wondersteps/">WonderSteps</a><a href="wondersteps/privacy/">Privacy policy</a><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div></footer>
+<script src="site.js?v=3"></script>
 </body>
 </html>

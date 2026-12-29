@@ -5,11 +5,67 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const pose = (id, name) => `${A}chars/${id}-${name}.svg`;
 
+/* ---- moving scenery ---- */
+const rnd = (() => { let s = 7; return (a, b) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); }; })();   // same layout on every visit
+const svg = (w, h, body, vb = `0 0 ${w} ${h}`) => `<svg width="${w}" height="${h}" viewBox="${vb}" aria-hidden="true">${body}</svg>`;
+const wave = (color, foam) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" preserveAspectRatio="none"><path d="M0 30C40 5 80 5 120 30S200 55 240 30 320 5 360 30 440 55 480 30V150H0Z" fill="${color}"/>${foam ? `<path d="M0 30C40 5 80 5 120 30S200 55 240 30 320 5 360 30 440 55 480 30" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7"/>` : ''}</svg>`)}")`;
+const STAR = c => `<path d="M12 1l3 7.6 8 .6-6.2 5.1 2 7.900L12 17.8 5.2 22.200l2-7.900L1 9.200l8-.6z" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const BUTTERFLY = c => svg(34, 28, `<g fill="${c}"><ellipse cx="10" cy="9" rx="9" ry="8"/><ellipse cx="24" cy="9" rx="9" ry="8"/><ellipse cx="12" cy="20" rx="6" ry="6"/><ellipse cx="22" cy="20" rx="6" ry="6"/></g><rect x="15.5" y="4" width="3" height="20" rx="1.5" fill="#3b2d6b"/>`);
+const FISH = c => svg(74, 44, `<path d="M52 22L73 6v32z" fill="${c}"/><ellipse cx="32" cy="22" rx="28" ry="18" fill="${c}"/><path d="M34 6q9 16 0 32" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none"/><circle cx="17" cy="17" r="5" fill="#fff"/><circle cx="16" cy="17" r="2.6" fill="#3b2d6b"/>`);
+const TUFT = f => svg(46, 62, `<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M23 62Q18 40 8 30" stroke="#3f9e5e"/><path d="M23 62Q24 38 ${f ? 23 : 28} 16" stroke="#56b56c"/><path d="M23 62Q30 44 40 36" stroke="#3f9e5e"/></g>${f ? `<g fill="${f}"><circle cx="23" cy="6" r="6"/><circle cx="31" cy="12" r="6"/><circle cx="28" cy="21" r="6"/><circle cx="18" cy="21" r="6"/><circle cx="15" cy="12" r="6"/></g><circle cx="23" cy="14" r="5" fill="#ffcf3f"/>` : ''}`);
+const WEED = c => svg(40, 120, `<path d="M20 120C2 95 38 80 20 55S30 20 18 4" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>`);
+const SCENES = {
+  breeze(d) {
+    const n = innerWidth < 700 ? 9 : 20, fl = ['#ff8fb3', '#fff', '#b79bff', '#ff9d6b', ''];
+    for (let i = 0; i < n; i++) put(d, 'tuft', TUFT(fl[i % 5]), { left: i * 100 / n + rnd(0, 3) + '%', animationDelay: -rnd(0, 5) + 's', bottom: rnd(40, 78) + 'px' });
+    for (let i = 0; i < 12; i++) put(d, 'petal', '', { top: rnd(8, 78) + '%', background: ['#ff9dbd', '#fff', '#8fdc8a', '#ffd84f'][i % 4], animationDelay: -rnd(0, 18) + 's', animationDuration: rnd(10, 19) + 's' });
+    ['#ff7fa8', '#ffb03a', '#8a6bf0'].forEach((c, i) => put(d, 'fly', BUTTERFLY(c), { left: 8 + i * 29 + '%', top: 42 + i * 9 + '%', animationDelay: -i * 5 + 's' }));
+  },
+  sea(d) {
+    for (let i = 0; i < 18; i++) { const s = rnd(8, 30) + 'px'; put(d, 'bub', '', { left: rnd(1, 97) + '%', width: s, height: s, animationDelay: -rnd(0, 14) + 's', animationDuration: rnd(9, 17) + 's' }); }
+    ['#ffcf3f', '#ff7f7f', '#ffa24d', '#ff9dcf'].forEach((c, i) => put(d, 'fish' + (i % 2 ? '' : ' back'), FISH(c), { top: [1, 33, 52, 92][i] + '%', animationDelay: -7 * i - 3 + 's', animationDuration: 24 + i * 5 + 's' }));
+    for (let i = 0; i < 9; i++) put(d, 'weed', WEED(['#36c98f', '#7bdc6b', '#ff8fb3'][i % 3]), { left: [2, 6, 11, 21, 72, 83, 88, 93, 97][i] + '%', animationDelay: -rnd(0, 6) + 's' });
+    put(d, 'sand', '').style.setProperty('--w', wave('#ffe3ae'));
+  },
+  night(d) {
+    for (let i = 0; i < (innerWidth < 700 ? 55 : 120); i++) { const s = rnd(2, 5) + 'px'; put(d, 'star', '', { left: rnd(0, 100) + '%', top: rnd(7, 88) + '%', width: s, height: s, animationDelay: -rnd(0, 5) + 's', animationDuration: rnd(1.2, 3.6) + 's' }); }
+    for (let i = 0; i < 16; i++) put(d, 'star big', svg(24, 24, STAR('currentColor')), { left: (i % 2 ? rnd(82, 97) : rnd(1, 15)) + '%', top: 9 + i * 5 + '%', animationDelay: -rnd(0, 5) + 's' });
+    for (let i = 0; i < 4; i++) put(d, 'shoot', '', { left: 5 + i * 20 + '%', top: 8 + i * 21 + '%', animationDelay: 1.5 + i * 2.3 + 's' });
+    for (let i = 0; i < 10; i++) put(d, 'glow', '', { left: rnd(3, 80) + '%', bottom: rnd(60, 330) + 'px', animationDelay: `${-rnd(0, 14)}s,${-rnd(0, 3)}s` });
+    put(d, 'moon', '', { right: '9%', top: '190px' });
+  }
+};
+function put(d, cls, html, style = {}) { const e = el('div', { className: cls, innerHTML: html }); Object.assign(e.style, style); d.append(e); return e; }
+$$('[data-scene]').forEach(s => { const d = el('div', { className: 'deco', ariaHidden: 'true' }); SCENES[s.dataset.scene](d); s.prepend(d); });
+$$('.waves i').forEach(w => w.style.setProperty('--w', wave(w.dataset.c, true)));
+const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+$$('section').forEach(s => seen.observe(s));
+
+/* tap the scenery: stars at night, bubbles in the sea, flowers in the meadow */
+const POP = { night: STAR('#ffe48a'), sea: '<circle cx="12" cy="12" r="9" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2"/>', breeze: '<g fill="#ff8fb3"><circle cx="12" cy="5" r="4.5"/><circle cx="19" cy="10" r="4.5"/><circle cx="16" cy="18" r="4.5"/><circle cx="8" cy="18" r="4.5"/><circle cx="5" cy="10" r="4.5"/></g><circle cx="12" cy="12" r="4" fill="#ffcf3f"/>' };
+if (!calm) $$('[data-scene]').forEach(s => s.addEventListener('click', e => {
+  if (e.target.closest('a,button,details,.track,.box')) return;
+  const r = s.getBoundingClientRect(), p = el('div', { className: 'pop', innerHTML: svg(38, 38, POP[s.dataset.scene], '0 0 24 24') });
+  p.style.left = e.clientX - r.left + 'px'; p.style.top = e.clientY - r.top + 'px';
+  s.append(p); setTimeout(() => p.remove(), 900);
+}));
+
+/* one button stops all the movement */
+const still = $('.motion');
+if (still) {
+  const set = on => { document.body.classList.toggle('still', on); still.ariaLabel = still.title = on ? 'Start the movement' : 'Stop the movement'; still.innerHTML = svg(22, 22, on ? '<path d="M7 4l13 8-13 8z" fill="currentColor"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>', '0 0 24 24'); };
+  still.onclick = () => set(!document.body.classList.contains('still')); set(false);
+}
+
 /* tap a character: they wave and say hello */
 $$('.cast button').forEach(b => {
-  const img = $('img', b), rest = img.src, bubble = el('span', { className: 'bubble', textContent: b.dataset.line });
+  const img = $('img', b), rest = img.src, shut = pose(b.dataset.id, 'blink'), bubble = el('span', { className: 'bubble', textContent: b.dataset.line });
   b.append(bubble);
   let t;
+  if (rest.includes('-rest') && !calm) {
+    new Image().src = shut;
+    (function blink() { setTimeout(() => { if (img.src === rest && !document.body.classList.contains('still')) { img.src = shut; setTimeout(() => { if (img.src === shut) img.src = rest; }, 140); } blink(); }, 2200 + Math.random() * 4200); })();
+  }
   b.addEventListener('click', () => {
     clearTimeout(t); img.src = pose(b.dataset.id, 'wave'); bubble.classList.add('on');
     t = setTimeout(() => { img.src = rest; bubble.classList.remove('on'); }, 2200);
@@ -128,7 +184,7 @@ if (game) {
     const n = STORIES.indexOf(story), act = el('div', { className: 'actions' });
     if (c.lesson) {
       if (n + 1 < STORIES.length) act.append(el('button', { type: 'button', className: 'btn', textContent: `Next story: ${STORIES[n + 1].title}`, onclick: () => start(n + 1, true) }));
-      else act.append($('.play').cloneNode(true), el('span', { textContent: 'There are 36 more stories in the game.' }));
+      else act.append($('.play').cloneNode(true), el('span', { textContent: 'The game has 36 more stories.' }));
       act.append(el('button', { type: 'button', className: 'btn plain', textContent: 'See another choice', onclick: () => start(n, true) }));
     } else act.append(el('button', { type: 'button', className: 'btn', textContent: 'Try again', onclick: () => start(n, true) }));
     const line = el('p', { className: 'line', textContent: c.text, tabIndex: -1 });
