@@ -15,14 +15,13 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#wondersteps">Skip to WonderSteps</a>
 <div class="bar"><div class="wrap">
 <a class="brand" href="./">GameArcx</a>
 <nav aria-label="Page"><a href="#wondersteps">WonderSteps</a><a href="#screens">Pictures</a><a href="#contact">Contact</a></nav>
-<button type="button" class="motion"></button>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings">Install</a>
 </div></div>
 <main>
@@ -37,20 +36,17 @@
 <div class="edge" style="--c:#9ed8ff"></div>
 </section>
 
-<section class="meadow" id="wondersteps" data-scene="breeze">
-<img class="cloud one" src="assets/scenes/cloud_1.svg" alt=""><img class="cloud two" src="assets/scenes/cloud_2.svg" alt="">
-<div class="box">
-<h2 class="wordmark" style="font-size:clamp(2.9rem,8vw,5rem)">Wonder<b>Steps</b></h2>
+<section class="meadow" id="wondersteps" data-scene="garden">
+<div class="side">
+<h2 class="wordmark">Wonder<b>Steps</b></h2>
 <p>WonderSteps is a story game for children aged 6 to 12. In each story, your child chooses what to do and learns why it matters.</p>
 <div class="actions"><a class="play" href="https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a><a class="btn" href="wondersteps/">See the game</a></div>
-</div>
 <div class="cast">
-<button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="assets/chars/friend_b-rest.svg" width="300" height="380" alt=""></button>
-<button type="button" class=adult data-id="mother" data-line="Hello! I’m Mom." aria-label="Say hello to Mom"><img src="assets/chars/mother-rest.svg" width="300" height="500" alt=""></button>
-<button type="button" data-id="daughter" data-line="What would you do?" aria-label="Say hello to the girl"><img src="assets/chars/daughter-rest.svg" width="300" height="380" alt=""></button>
-<button type="button" data-id="son" data-line="Let’s share!" aria-label="Say hello to the boy"><img src="assets/chars/son-rest.svg" width="300" height="380" alt=""></button>
-<button type="button" class=adult data-id="father" data-line="Hi! I’m Dad." aria-label="Say hello to Dad"><img src="assets/chars/father-rest.svg" width="300" height="500" alt=""></button>
-<button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="assets/chars/friend_a-rest.svg" width="300" height="380" alt=""></button>
+<div data-id="friend_b"><img src="assets/chars/friend_b-rest.svg" width="300" height="380" alt=""></div>
+<div data-id="daughter"><img src="assets/chars/daughter-rest.svg" width="300" height="380" alt=""></div>
+<div data-id="son"><img src="assets/chars/son-rest.svg" width="300" height="380" alt=""></div>
+<div data-id="friend_a"><img src="assets/chars/friend_a-rest.svg" width="300" height="380" alt=""></div>
+</div>
 </div>
 <div class="edge" style="--c:#cdb8ff"></div>
 </section>
@@ -67,17 +63,20 @@
 </div>
 <div class="ctrl"><button type="button" class="arrow" aria-label="Previous picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots"></div><button type="button" class="arrow" aria-label="Next picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
-<div class="wrap mid" id="contact"><h2>Contact us</h2><p class="lead">Do you have a question or an idea? Send us an email.</p><div class="actions"><a class="btn" href="mailto:gamearcx.dev@gmail.com">Send an email</a></div></div>
-<div class="hills"><svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q260 40 560 130T1100 110T1440 130V340H0z" fill="#3c4f9b"/><path d="M0 220Q320 110 700 200T1440 180V340H0z" fill="#2b5f86"/><path d="M0 285Q420 215 820 265T1440 250V340H0z" fill="#17405a"/></svg>
-<div class="cast">
-<button type="button" data-id="friend_a" data-line="Hi, I’m Sam!" aria-label="Say hello to Sam"><img src="assets/chars/friend_a-cheer.svg" width="300" height="380" alt=""></button>
-<button type="button" data-id="daughter" data-line="What would you do?" aria-label="Say hello to the girl"><img src="assets/chars/daughter-cheer.svg" width="300" height="380" alt=""></button>
-<button type="button" data-id="son" data-line="Let’s share!" aria-label="Say hello to the boy"><img src="assets/chars/son-cheer.svg" width="300" height="380" alt=""></button>
-<button type="button" data-id="friend_b" data-line="Come and play with us!" aria-label="Say hello to Zoe"><img src="assets/chars/friend_b-cheer.svg" width="300" height="380" alt=""></button>
-</div></div>
+<div class="wrap mid" id="contact"><h2>Contact us</h2><p class="lead">Choose one, and your email app will open.</p>
+<div class="topics">
+<a href="mailto:gamearcx.dev@gmail.com?subject=A%20question%20about%20WonderSteps"><img src="assets/icons/question.svg" width="84" height="84" loading="lazy" alt=""><h3>Ask a question</h3><p>About the game, the stories or your phone.</p></a>
+<a href="mailto:gamearcx.dev@gmail.com?subject=An%20idea%20for%20GameArcx"><img src="assets/icons/hint.webp" width="84" height="84" loading="lazy" alt=""><h3>Share an idea</h3><p>Tell us which story or game you would like next.</p></a>
+<a href="mailto:gamearcx.dev@gmail.com?subject=A%20problem%20in%20WonderSteps"><img src="assets/icons/fix.webp" width="84" height="84" loading="lazy" alt=""><h3>Report a problem</h3><p>Tell us what happened and which phone you use.</p></a>
+</div>
+<div class="address"><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><button type="button" class="btn copy-mail" aria-live="polite">Copy address</button></div>
+</div>
+<div class="hills village"><svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q260 40 560 130T1100 110T1440 130V340H0z" fill="#3c4f9b"/><path d="M0 220Q320 110 700 200T1440 180V340H0z" fill="#2b5f86"/><path d="M0 285Q420 215 820 265T1440 250V340H0z" fill="#17405a"/></svg>
+<svg class="plane" viewBox="0 0 74 54" aria-hidden="true"><path d="M2 26L72 2 44 52 31 34z" fill="#fff"/><path d="M72 2L31 34l-2 17 11-10z" fill="#c9bcf5"/></svg>
+<svg class="home-art" viewBox="0 0 640 300" aria-hidden="true"><ellipse cx="320" cy="292" rx="310" ry="20" fill="#0f3348"/><g fill="#1d5a5e"><circle cx="80" cy="170" r="58"/><circle cx="118" cy="205" r="44"/><circle cx="44" cy="208" r="40"/></g><path d="M74 200h14v90H74z" fill="#6b4a4a"/><path d="M200 140h230v150H200z" fill="#a58ae6"/><path d="M430 185h80v105h-80z" fill="#927ad8"/><path d="M178 148L315 40l137 108z" fill="#e8447a"/><path d="M420 190l50-46 56 46z" fill="#c93569"/><path d="M372 52h26v52h-26z" fill="#c93569"/><circle cx="315" cy="108" r="17" fill="#ffe48a"/><g fill="#ffe48a" stroke="#fff" stroke-width="6"><rect x="222" y="172" width="52" height="50" rx="8"/><rect x="356" y="172" width="52" height="50" rx="8"/><rect x="452" y="212" width="38" height="38" rx="7"/></g><path d="M248 172v50M382 172v50M471 212v38" stroke="#fff" stroke-width="5"/><path d="M290 290v-78a25 25 0 0150 0v78z" fill="#ffb03a"/><circle cx="330" cy="248" r="4" fill="#7a4a10"/><path d="M572 200h12v90h-12z" fill="#6b4a4a"/><path d="M536 206v-28a26 26 0 0126-26h36a26 26 0 0126 26v28z" fill="#ff6f91"/><path d="M536 206v-28a26 26 0 0152 0v28z" fill="#d9456c"/><path d="M618 172v-34h20v14h-14v20z" fill="#ffcf3f"/><path d="M516 176h52v32h-52z" fill="#fff"/><path d="M516 176l26 19 26-19" fill="none" stroke="#a994ee" stroke-width="4"/></svg></div>
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 GameArcx</span><a href="wondersteps/">WonderSteps</a><a href="wondersteps/privacy/">Privacy policy</a><a href="mailto:gamearcx.dev@gmail.com">gamearcx.dev@gmail.com</a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div></footer>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

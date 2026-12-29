@@ -15,10 +15,11 @@ const FISH = c => svg(74, 44, `<path d="M52 22L73 6v32z" fill="${c}"/><ellipse c
 const TUFT = f => svg(46, 62, `<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M23 62Q18 40 8 30" stroke="#3f9e5e"/><path d="M23 62Q24 38 ${f ? 23 : 28} 16" stroke="#56b56c"/><path d="M23 62Q30 44 40 36" stroke="#3f9e5e"/></g>${f ? `<g fill="${f}"><circle cx="23" cy="6" r="6"/><circle cx="31" cy="12" r="6"/><circle cx="28" cy="21" r="6"/><circle cx="18" cy="21" r="6"/><circle cx="15" cy="12" r="6"/></g><circle cx="23" cy="14" r="5" fill="#ffcf3f"/>` : ''}`);
 const WEED = c => svg(40, 120, `<path d="M20 120C2 95 38 80 20 55S30 20 18 4" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>`);
 const SCENES = {
-  breeze(d) {
+  garden(d) { SCENES.breeze(d, true); },
+  breeze(d, noWind) {
     const n = innerWidth < 700 ? 9 : 20, fl = ['#ff8fb3', '#fff', '#b79bff', '#ff9d6b', ''];
     for (let i = 0; i < n; i++) put(d, 'tuft', TUFT(fl[i % 5]), { left: i * 100 / n + rnd(0, 3) + '%', animationDelay: -rnd(0, 5) + 's', bottom: rnd(40, 78) + 'px' });
-    for (let i = 0; i < 12; i++) put(d, 'petal', '', { top: rnd(8, 78) + '%', background: ['#ff9dbd', '#fff', '#8fdc8a', '#ffd84f'][i % 4], animationDelay: -rnd(0, 18) + 's', animationDuration: rnd(10, 19) + 's' });
+    if (!noWind) for (let i = 0; i < 12; i++) put(d, 'petal', '', { top: rnd(8, 78) + '%', background: ['#ff9dbd', '#fff', '#8fdc8a', '#ffd84f'][i % 4], animationDelay: -rnd(0, 18) + 's', animationDuration: rnd(10, 19) + 's' });
     ['#ff7fa8', '#ffb03a', '#8a6bf0'].forEach((c, i) => put(d, 'fly', BUTTERFLY(c), { left: 8 + i * 29 + '%', top: 42 + i * 9 + '%', animationDelay: -i * 5 + 's' }));
   },
   sea(d) {
@@ -41,36 +42,21 @@ $$('.waves i').forEach(w => w.style.setProperty('--w', wave(w.dataset.c, true)))
 const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
 $$('section').forEach(s => seen.observe(s));
 
-/* tap the scenery: stars at night, bubbles in the sea, flowers in the meadow */
-const POP = { night: STAR('#ffe48a'), sea: '<circle cx="12" cy="12" r="9" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2"/>', breeze: '<g fill="#ff8fb3"><circle cx="12" cy="5" r="4.5"/><circle cx="19" cy="10" r="4.5"/><circle cx="16" cy="18" r="4.5"/><circle cx="8" cy="18" r="4.5"/><circle cx="5" cy="10" r="4.5"/></g><circle cx="12" cy="12" r="4" fill="#ffcf3f"/>' };
-if (!calm) $$('[data-scene]').forEach(s => s.addEventListener('click', e => {
-  if (e.target.closest('a,button,details,.track,.box')) return;
-  const r = s.getBoundingClientRect(), p = el('div', { className: 'pop', innerHTML: svg(38, 38, POP[s.dataset.scene], '0 0 24 24') });
-  p.style.left = e.clientX - r.left + 'px'; p.style.top = e.clientY - r.top + 'px';
-  s.append(p); setTimeout(() => p.remove(), 900);
-}));
-
-/* one button stops all the movement */
-const still = $('.motion');
-if (still) {
-  const set = on => { document.body.classList.toggle('still', on); still.ariaLabel = still.title = on ? 'Start the movement' : 'Stop the movement'; still.innerHTML = svg(22, 22, on ? '<path d="M7 4l13 8-13 8z" fill="currentColor"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>', '0 0 24 24'); };
-  still.onclick = () => set(!document.body.classList.contains('still')); set(false);
-}
-
-/* tap a character: they wave and say hello */
-$$('.cast button').forEach(b => {
-  const img = $('img', b), rest = img.src, shut = pose(b.dataset.id, 'blink'), bubble = el('span', { className: 'bubble', textContent: b.dataset.line });
-  b.append(bubble);
-  let t;
-  if (rest.includes('-rest') && !calm) {
-    new Image().src = shut;
-    (function blink() { setTimeout(() => { if (img.src === rest && !document.body.classList.contains('still')) { img.src = shut; setTimeout(() => { if (img.src === shut) img.src = rest; }, 140); } blink(); }, 2200 + Math.random() * 4200); })();
-  }
-  b.addEventListener('click', () => {
-    clearTimeout(t); img.src = pose(b.dataset.id, 'wave'); bubble.classList.add('on');
-    t = setTimeout(() => { img.src = rest; bubble.classList.remove('on'); }, 2200);
-  });
+/* the children blink now and then */
+if (!calm) $$('.cast [data-id]').forEach(b => {
+  const img = $('img', b), rest = img.src, shut = pose(b.dataset.id, 'blink');
+  if (!rest.includes('-rest')) return;
+  new Image().src = shut;
+  (function blink() { setTimeout(() => { img.src = shut; setTimeout(() => { img.src = rest; }, 140); blink(); }, 2200 + Math.random() * 4200); })();
 });
+
+/* copy the email address */
+const copy = $('.copy-mail');
+if (copy) copy.onclick = async () => {
+  try { await navigator.clipboard.writeText('gamearcx.dev@gmail.com'); copy.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('.address a')); copy.textContent = 'Address selected'; }
+  setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
+};
 
 /* carousel: swipe, drag, arrows, dots, arrow keys */
 $$('.carousel').forEach(c => {
