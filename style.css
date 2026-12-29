@@ -217,6 +217,25 @@ summary::after{content:"+";position:absolute;right:0;top:.55rem;font-size:1.9rem
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding-bottom:1.1rem}
 
+/* parent guides and the story list */
+.guide{min-height:0;background-position:center bottom}
+.guide .copy{max-width:56rem}
+.guide h1{font-size:clamp(2.3rem,5.6vw,4rem);font-weight:800}
+.answer{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:1.1rem 1.5rem;margin-top:1.2rem;font-size:1.25rem;font-weight:600;line-height:1.45;text-align:left}
+.by{font-size:1rem}.guide .by{font-weight:500;color:var(--soft)}
+.guide .cast{padding-top:4.5rem;--w:clamp(98px,min(13vw,22vh),160px)}
+.flat{padding-bottom:clamp(4rem,8vw,6.5rem)}
+.petal-bg{background:#ffc0cf}.petal-bg+.morning{background:linear-gradient(#ffc0cf,#eafaff 160px,#ffc0cf)}
+.narrow{max-width:780px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:1.3rem;margin-top:1.8rem}
+.cards>*{background:var(--c);color:var(--ink);border-radius:28px;padding:1.4rem 1.5rem;scroll-margin-top:90px}
+.cards .ask{font-size:1.05rem;padding-top:.6rem;border-top:2px dashed rgba(59,45,107,.25)}
+.links a{text-decoration:none;text-align:center;box-shadow:0 7px 0 rgba(59,45,107,.16);transition:transform .15s}
+.links a:hover{transform:translateY(-5px)}.links img{margin:0 auto .7rem}
+.group+.group{margin-top:4rem}.group h2{display:flex;align-items:center;gap:1rem}.group h2 img{width:84px;height:84px;object-fit:contain}
+.stories{list-style:none;padding:0;margin:1.2rem 0 0}.stories li{margin-top:.9rem}
+.q{margin-top:1.6rem}.more{margin-top:4rem}
+
 /* plain text page (privacy policy) */
 .text main{width:min(760px,100% - 2.5rem);margin:2rem auto 3rem}
 .text h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}

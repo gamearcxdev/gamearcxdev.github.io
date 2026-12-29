@@ -1,0 +1,22 @@
+# GameArcx
+
+> GameArcx makes learning games for children. Its first game is WonderSteps, a free Android story game for children aged 6 to 12. Children play 39 short stories, choose what to do, and learn about kindness, sharing, honesty, feelings, courage, good habits and safety.
+
+- Price: free, with no ads and nothing to buy
+- Works offline after installing, with no account
+- Collects no personal data
+- Language: English, with voices that read the stories aloud
+- Platform: Android phones and tablets (not on iPhone)
+- Google Play: https://play.google.com/store/apps/details?id=com.gamearcx.parentsteachings
+
+## Game
+- [WonderSteps](https://gamearcxdev.github.io/wondersteps/): what the game is, a story to play in the browser, pictures and questions from parents
+- [All 39 stories](https://gamearcxdev.github.io/wondersteps/stories/): what each story teaches, with a question to ask a child
+- [Privacy policy](https://gamearcxdev.github.io/wondersteps/privacy/)
+
+## Guides for parents
+- [How to teach a child to share](https://gamearcxdev.github.io/guides/teach-children-to-share/): Simple ways to teach children to share and take turns: what to say, two games to play at home, and answers to common questions.
+- [How to teach a child to tell the truth](https://gamearcxdev.github.io/guides/teach-children-to-tell-the-truth/): What to say when a child lies, how to make telling the truth easier, and two short activities about honesty for children.
+- [How to teach a child to say sorry and forgive](https://gamearcxdev.github.io/guides/teach-children-to-say-sorry/): Help a child say sorry and mean it, put things right, and forgive an accident. With words to use and two activities for home.
+- [How to help an angry child calm down](https://gamearcxdev.github.io/guides/help-a-child-calm-down/): Calm, simple steps for when a child is angry: what to say, breathing and counting games, and when to ask for help.
+- [How to teach children about strangers and online safety](https://gamearcxdev.github.io/guides/teach-children-about-strangers/): Teach a child what to do when someone knocks at the door or a stranger sends a message. Simple rules, words to practise and activities.
