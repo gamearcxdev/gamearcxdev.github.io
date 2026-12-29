@@ -15,3 +15,5 @@ a{color:var(--brand);font-weight:600}
 .pill{display:inline-block;background:var(--bg1);border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.9rem;color:var(--soft);margin:.2rem .2rem 0 0}
 .note{background:var(--bg1);border-left:4px solid var(--brand);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
 footer{text-align:center;color:var(--soft);font-size:.9rem;padding:0 1rem 2rem}
+.btn{display:inline-block;background:#5b4bdb;color:#fff;text-decoration:none;border-radius:999px;padding:.6rem 1.4rem;margin:.5rem 0}
+.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin:.6rem 0}
